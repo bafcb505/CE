@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خطة الهندسة المدنية</title>
+<meta name="claude:search" content="خطة دراسية تفاعلية لبكالوريوس الهندسة المدنية في كلية الهندسة بجامعة الملك سعود. تضغط على أي مقرر ليتحول إلى الأخضر عند إنجازه، ويُحفظ تقدمك في المتصفح. تشبه متتبع الخطة الدراسية أو قائمة المهام.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef3ef;--ink:#16301f;--mut:#5b6e61;--line:#d3ddd6;--g:#1f9d55;--gd:#0f5c33;--panel:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1913;--ink:#e6f2ea;--mut:#9bb3a4;--line:#2a3b31;--panel:#16251c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1913;--ink:#e6f2ea;--mut:#9bb3a4;--line:#2a3b31;--panel:#16251c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.9rem;margin:0 0 2px;color:var(--ink)}
+.sub{color:var(--mut);margin:0 0 16px}
+.prog{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.prog .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.prog strong{font-size:1.5rem}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0 18px;font-size:.85rem;color:var(--mut)}
+.k{display:inline-flex;align-items:center;gap:6px}
+.k s{display:inline-block;width:5px;height:16px;border-radius:2px;text-decoration:none}
+.tools button{margin-inline-start:auto;font:inherit;background:none;border:1px solid var(--line);color:var(--ink);padding:5px 12px;border-radius:8px;cursor:pointer}
+.tools button.warn{background:#b3261e;color:#fff;border-color:#b3261e}
+.yr{margin:22px 0 8px;font-weight:700;color:var(--gd);font-size:1.05rem}
+:root:not([data-theme="light"]) .yr{color:#6fdc9f}
+.lv{display:grid;grid-template-columns:96px 1fr;gap:10px;margin-bottom:10px;align-items:start}
+.lb{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.82rem;color:var(--mut);position:sticky;top:8px}
+.lb b{display:block;color:var(--ink);font-size:.95rem}
+.lb .all{display:block;font:inherit;font-size:.75rem;margin-top:6px;width:100%;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 6px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.c{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:92px;padding:9px 10px;background:#fff;color:#16301f;border:1px solid #d3ddd6;border-inline-start:5px solid var(--t);border-radius:10px;transition:background .15s,color .15s;position:relative;-webkit-tap-highlight-color:transparent}
+.c:focus-visible{outline:3px solid #0f5c33;outline-offset:2px}
+.c .top{display:flex;justify-content:space-between;gap:6px;font-size:.9rem}
+.c .top i{font-style:normal;font-size:.75rem;background:#e7efe9;color:#16301f;border-radius:6px;padding:0 6px}
+.c .nm{font-size:.82rem;flex:1}
+.c .pre{font-size:.72rem;color:#b3261e}
+.c[aria-pressed="true"]{background:var(--g);color:#fff;border-color:var(--g);border-inline-start-color:var(--gd)}
+.c[aria-pressed="true"] .top i{background:rgba(255,255,255,.25);color:#fff}
+.c[aria-pressed="true"] .pre{color:#e4ffee}
+.c[aria-pressed="true"]::after{content:"✓";position:absolute;left:8px;bottom:5px;font-weight:700}
+.t-m{--t:#1b8a4e}.t-c{--t:#0f5c33}.t-u{--t:#f2b01e}.t-e{--t:#9ad23f}.t-s{--t:#f2b01e}
+.c.lk{opacity:.55;cursor:not-allowed}
+.c.lk::after{content:"🔒";position:absolute;left:8px;bottom:5px;font-size:.8rem}
+#ts{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:420px;background:#16301f;color:#fff;padding:10px 14px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center;z-index:5}
+#ts.on{opacity:1}
+#pk{border:0;border-radius:16px;padding:18px;max-width:380px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);font-family:inherit}
+#pk::backdrop{background:rgba(0,0,0,.5)}
+#pk h3{margin:0 0 2px;font-size:1rem}
+#pk p{margin:0 0 12px;color:var(--mut);font-size:.85rem}
+#pk button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 4px}
+#pk .wide{width:100%;margin-top:6px}
+#pk .un{color:#b3261e;border-color:#b3261e}
+.gs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+#pk .gs button{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:1.1rem}
+#pk .gs button small{font-weight:400;font-size:.7rem;color:var(--mut)}
+#pk .gs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+#pk .gs button.on small{color:#e4ffee}
+.gr{position:absolute;left:8px;bottom:4px;font-weight:700;font-size:.95rem}
+.c[aria-pressed="true"].hg::after{content:none}
+.opt{margin-top:26px}
+.opt h2{font-size:1.1rem;margin:0}
+.opt p{margin:2px 0 10px;color:var(--mut);font-size:.85rem}
+@media(max-width:560px){.lv{grid-template-columns:1fr}.lb{position:static;display:flex;gap:12px;align-items:baseline}.lb b{display:inline}}
+</style>
+</head>
+<body>
+<main>
+<h1>خطة الهندسة المدنية</h1>
+<p class="sub">بكالوريوس · كلية الهندسة · جامعة الملك سعود</p>
+<div class="prog"><div class="row"><span>الساعات المنجزة</span><span><strong id="dn">0</strong> من 163 ساعة</span></div><div class="bar"><i id="bar"></i></div><div class="row" style="margin-top:10px"><span>المعدل التراكمي</span><span><strong id="gp">—</strong> من 5 <small style="color:var(--mut)">(محسوب من <span id="gh">0</span> ساعة)</small></span></div></div>
+<div class="tools">
+<span class="k"><s style="background:#0f5c33"></s>السنة الأولى المشتركة</span>
+<span class="k"><s style="background:#1b8a4e"></s>إجباري التخصص</span>
+<span class="k"><s style="background:#f2b01e"></s>متطلب جامعة</span>
+<span class="k"><s style="background:#9ad23f"></s>اختياري</span>
+<button id="rs" type="button">مسح التقدم</button>
+</div>
+<div id="plan"></div>
+<section class="opt"><h2>متطلبات الجامعة</h2><p>اختر مقررات مجموعها 6 ساعات، وعلّم اللي أخذته.</p><div class="grid" id="U"></div></section>
+<section class="opt"><h2>اختياري التخصص</h2><p>اختر مقررات مجموعها 15 ساعة، وعلّم اللي أخذته.</p><div class="grid" id="E"></div></section>
+</main>
+<div id="ts" role="status"></div>
+<script>
+var S="اختر|من متطلبات الجامعة|2||s";
+var L=[
+["c",["101 ريض|حساب التفاضل|3","100 عرب|مهارات الكتابة|2","100 انجل|اللغة الإنجليزية|6","101 تقن|مهارات الحاسب الآلي والذكاء الاصطناعي|3","101 ريد|ريادة الأعمال|1"]],
+["c",["101 احص|مدخل الى الاحتمالات والإحصاء|3","110 انجل|لغة إنجليزية تخصصية|6|100 انجل","101 نهج|مهارات جامعية|3","101 فجب|اللياقة والثقافة الصحية|1","101 كيم|كيمياء عامة (1)|4"]],
+["m",["107 سلم|أخلاقيات المهنة|2","104 هعم|أساسيات الرسم الهندسي|3","103 فزي|فيزياء عامة (1)|4","109 نجم|اللغة والتخاطب|2","106 ريض|حساب التكامل|3|101 ريض","107 ريض|المتجهات والمصفوفات|3|101 ريض"]],
+["m",["106 هعم|مقدمة في التصميم الهندسي|3|104 هعم","203 هعم|الهندسة والبيئة|2|101 كيم - 101 ريض","201 هعم|الاستاتيكا|3|106، 107 ريض","203 ريض|حساب التفاضل والتكامل|3|106، 107 ريض","110 نجم|الكتابة التقنية|2|109 نجم","104 فزي|فيزياء عامة (2)|4|103 فزي"]],
+["m",["202 هعم|الديناميكا|3|201 هعم - 103 فزي","204 ريض|المعادلات التفاضلية|3|203 ريض","320 همد|ميكانيكا الموائع|2|مرافق 202 هعم","281 جيو|الجيولوجيا للمهندسين|2","305 همد|معمل ميكانيكا المواد|1|مرافق 302 همد","302 همد|ميكانيكا المواد|3|201 هعم",S]],
+["m",["325 همد|معمل الهيدروليكا|1|مرافق 324 همد","212 همس|القياسات المكانية|3|107 ريض","306 همد|خواص واختبار المواد الإنشائية|3|302، 305 همد","380 همد|معمل ميكانيكا التربة|1|مرافق 382 همد","324 همد|هيدروليكا|2|202 هعم - 320 همد","360 همد|تحليل إنشائي (1)|4|302 همد","382 همد|هندسة جيوتكنيكية (1)|2|281 جيو - 302 همد"]],
+["m",["424 همد|هيدرولوجيا|2|324 همد","430 همد|أنظمة النقل|2|101 احص","447 همد|أنظمة الإمداد بالمياه والصرف|2|مرافق 424 همد","209 هعم|برمجة الحاسوب|3","370 همد|تصميم خرسانة مسلحة (1)|4|360، 306 همد","481 همد|هندسة جيوتكنيكية (2)|2|382 همد",S]],
+["m",["470 همد|تصميم الخرسانة المسلحة (2)|3|370 همد","448 همد|معالجة المياه ومياه الصرف|2|203 هعم - 324 همد","431 همد|هندسة الطرق|3|212 همس - 382، 430 همد","254 ريض|الطرائق العددية|3|107 ريض","432 همد|معمل الطرق|1|380 همد - مرافق 431 همد","443 همد|معمل المياه ومياه الصرف|1|مرافق 448 همد","اختر|من اختياري التخصص|3||s"]],
+["m",["419 همد|إدارة التشييد|4|370، 382 همد","483 همد|هندسة الأساسات|2|370، 481 همد","239 عمر|إنشاء معماري لطلبة المدني|2|370 همد","496 همد|مشروع تخرج (1)|2|إتمام 129 س - مس7","اختر|من اختياري التخصص|3||s","اختر|من اختياري التخصص|3||s"]],
+["m",["497 همد|مشروع تخرج (2)|2|496 همد","999 همد|تدريب عملي|1|إتمام 110 س","403 هعم|الاقتصاد الهندسي|2","402 هعم|إدارة المشاريع الهندسية|3","اختر|من اختياري التخصص|3||s","اختر|من اختياري التخصص|3||s",S]]
+];
+var UN="دراسات في السيرة النبوية,أصول الثقافة الإسلامية,الأسرة في الإسلام,النظام الاقتصادي الإسلامي,النظام السياسي الإسلامي,حقوق الإنسان,الفقه الطبي,قضايا معاصرة,المرأة ودورها التنموي".split(",");
+var UC=[100,101,102,103,104,105,106,108,109];
+var U=UN.map(function(n,i){return UC[i]+" سلم|"+n+"|2"});U.push("100 قرأ|القرآن الكريم|2");
+var EN="413 جدولة التشييد,414 التشييد المستدام,415 مواضيع مختارة في الهندسة وإدارة التشييد,425 هيدرولوجيا المياه الجوفية والسطحية,426 تخطيط مصادر المياه,429 تطبيقات الحاسوب في هندسة المياه,436 هندسة المرور,438 النقل العام الحضري,451 المعالجة المتقدمة لمياه الشرب والصرف الصحي,460 تحليل إنشائي (2),464 تحليل إنشائي باستخدام العناصر المحدودة,466 هندسة الجسور,468 التصميم المقاوم للرياح والزلازل,473 الإنشاءات المعدنية,475 تصميم الخرسانة سابقة الإجهاد,477 تكنولوجيا الخرسانة,487 الهندسة الجيوتكنيكية في المناطق القاحلة,489 مقدمة في تصميم الأنفاق".split(",");
+var E=EN.map(function(s){var p=s.indexOf(" ");return s.slice(0,p)+" همد|"+s.slice(p+1)+"|3"});
+var KEY="civil-plan-v2",done={},meta={},codes={},label={},btns={};
+try{var r=localStorage.getItem(KEY);if(r)done=JSON.parse(r)||{};else{var o=localStorage.getItem("civil-plan-v1");if(o){var od=JSON.parse(o)||{},mv={"l0-3":"l1-4","l1-2":"l0-3","l1-3":"l1-2","l1-4":"l1-3","l1-5":"l0-4"};for(var k in od){done[mv[k]||k]=1}}}}catch(e){done={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function mk(id,str,type,par){
+  var a=str.split("|"),t=a[4]||type;
+  meta[id]={h:+a[2],t:t,pre:a[3]||"",n:a[1]};label[id]=a[0];if(t=="c"||t=="m")codes[a[0]]=id;
+  var b=document.createElement("button");b.type="button";b.className="c t-"+t;b.dataset.id=id;
+  b.innerHTML='<span class="top"><b>'+a[0]+'</b><i>'+a[2]+' س</i></span><span class="nm">'+a[1]+'</span>'+(a[3]?'<span class="pre">↤ '+a[3]+'</span>':'')+'<span class="gr"></span>';
+  btns[id]=b;
+  b.onclick=function(){
+    if(meta[id].t=="s"){if(done[id])delete done[id];else done[id]=1;save();upd();return}
+    if(!done[id]){var m=missing(id);if(m.length){toast("لازم تخلّص أول: "+m.join("، "));return}}
+    openPk(id);
+  };
+  par.appendChild(b);
+}
+function total(){
+  var core=0,u=0,e=0;
+  for(var id in done){var m=meta[id];if(!m)continue;if(m.t=="c"||m.t=="m")core+=m.h;else if(m.t=="u")u+=m.h;else if(m.t=="e")e+=m.h}
+  return core+Math.min(u,6)+Math.min(e,15);
+}
+function need(id){
+  var p=meta[id].pre,r=[];if(!p)return r;
+  p.split(" - ").forEach(function(s){
+    s=s.trim();if(s.indexOf("مرافق")==0)return;
+    var h=s.match(/^إتمام\s+(\d+)/);if(h){r.push({hrs:+h[1]});return}
+    var t=s.split(/[،\s]+/),d=t[t.length-1];
+    t.forEach(function(x){if(/^\d+$/.test(x)&&codes[x+" "+d])r.push({id:codes[x+" "+d]})});
+  });
+  return r;
+}
+function missing(id){
+  var out=[],q=meta[id].req||(meta[id].req=need(id));
+  q.forEach(function(x){
+    if(x.hrs){if(total()<x.hrs)out.push("إتمام "+x.hrs+" ساعة")}
+    else if(!done[x.id])out.push(label[x.id]);
+  });
+  return out;
+}
+function settle(){
+  var ch=true;
+  while(ch){ch=false;for(var id in done){if(!meta[id]||missing(id).length){delete done[id];ch=true}}}
+}
+var GR={"A+":{l:"أ+",p:5},"A":{l:"أ",p:4.75},"B+":{l:"ب+",p:4.5},"B":{l:"ب",p:4},"C+":{l:"ج+",p:3.5},"C":{l:"ج",p:3},"D+":{l:"د+",p:2.5},"D":{l:"د",p:2}};
+var pk=document.createElement("dialog");pk.id="pk";document.body.appendChild(pk);
+function openPk(id){
+  var cur=done[id],s='<h3>'+label[id]+' · '+meta[id].n+'</h3><p>اختر درجتك في هذي المادة</p><div class="gs">';
+  for(var k in GR)s+='<button type="button" data-g="'+k+'"'+(cur===k?' class="on"':'')+'>'+GR[k].l+'<small>'+GR[k].p.toFixed(2)+'</small></button>';
+  s+='</div><button type="button" class="wide" data-g="1">أنجزتها بدون درجة</button>';
+  if(cur)s+='<button type="button" class="wide un" data-g="x">إلغاء الإنجاز</button>';
+  s+='<button type="button" class="wide" data-g="c">إغلاق</button>';
+  pk.innerHTML=s;pk.dataset.id=id;pk.showModal();
+}
+pk.onclick=function(e){
+  var g=e.target.closest&&e.target.closest("button");
+  if(!g)return;
+  var id=pk.dataset.id,v=g.dataset.g;
+  if(v=="x"){delete done[id];settle()}else if(v=="1")done[id]=1;else if(v!="c")done[id]=v;
+  pk.close();save();upd();
+};
+var tt;
+function toast(x){var el=document.getElementById("ts");el.textContent=x;el.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},2600)}
+function upd(){
+  var t=total();
+  document.getElementById("dn").textContent=t;
+  document.getElementById("bar").style.width=Math.min(100,t/163*100)+"%";
+  var sp=0,sh=0;
+  for(var k in done){var G=GR[done[k]];if(G&&meta[k]){sp+=G.p*meta[k].h;sh+=meta[k].h}}
+  document.getElementById("gp").textContent=sh?(sp/sh).toFixed(2):"—";
+  document.getElementById("gh").textContent=sh;
+  for(var id in btns){
+    var b=btns[id],d=!!done[id],m=d?[]:missing(id),g=GR[done[id]];
+    b.setAttribute("aria-pressed",d?"true":"false");
+    b.classList.toggle("hg",!!g);b.querySelector(".gr").textContent=g?g.l:"";
+    b.classList.toggle("lk",m.length>0);
+    b.setAttribute("aria-disabled",m.length>0?"true":"false");
+    b.title=m.length?"يتطلب: "+m.join("، "):"";
+  }
+}
+var plan=document.getElementById("plan"),names=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"],yn=["الأولى (المشتركة)","الثانية","الثالثة","الرابعة","الخامسة"],cum=0;
+L.forEach(function(lv,i){
+  if(i%2==0){var y=document.createElement("div");y.className="yr";y.textContent="السنة "+yn[i/2];plan.appendChild(y)}
+  var hrs=0;lv[1].forEach(function(s){hrs+=+s.split("|")[2]});cum+=hrs;
+  var row=document.createElement("div");row.className="lv";
+  row.innerHTML='<div class="lb"><b>المستوى '+names[i]+'</b><span>فصلية '+hrs+'</span><br><span>تراكمية '+cum+'</span><button type="button" class="all">ظلّل المستوى</button></div>';
+  var g=document.createElement("div");g.className="grid";
+  lv[1].forEach(function(s,j){mk("l"+i+"-"+j,s,lv[0],g)});
+  row.appendChild(g);plan.appendChild(row);
+  var ids=lv[1].map(function(s,j){return "l"+i+"-"+j});
+  row.querySelector(".all").onclick=function(){
+    if(ids.every(function(x){return done[x]})){
+      ids.forEach(function(x){delete done[x]});settle();toast("تم إلغاء تظليل المستوى");
+    }else{
+      var ch=true;
+      while(ch){ch=false;ids.forEach(function(x){if(!done[x]&&!missing(x).length){done[x]=1;ch=true}})}
+      var left=ids.filter(function(x){return !done[x]}).length;
+      toast(left?"ما انظلّل "+left+" من المواد لأن متطلباتها ما خلصت":"تم تظليل المستوى كامل");
+    }
+    save();upd();
+  };
+});
+U.forEach(function(s,i){mk("u"+i,s,"u",document.getElementById("U"))});
+E.forEach(function(s,i){mk("e"+i,s,"e",document.getElementById("E"))});
+var rs=document.getElementById("rs"),tm;
+rs.onclick=function(){
+  if(rs.classList.contains("warn")){
+    done={};save();document.querySelectorAll(".c").forEach(function(b){b.setAttribute("aria-pressed","false")});upd();
+    rs.classList.remove("warn");rs.textContent="مسح التقدم";clearTimeout(tm);return;
+  }
+  rs.classList.add("warn");rs.textContent="اضغط مرة ثانية للتأكيد";
+  tm=setTimeout(function(){rs.classList.remove("warn");rs.textContent="مسح التقدم"},4000);
+};
+settle();save();upd();
+</script>
+</body>
+</html>
