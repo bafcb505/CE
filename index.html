@@ -75,7 +75,7 @@ h1{font-size:1.9rem;margin:0 0 2px;color:var(--ink)}
 <main>
 <h1>خطة الهندسة المدنية</h1>
 <p class="sub">بكالوريوس · كلية الهندسة · جامعة الملك سعود</p>
-<div class="prog"><div class="row"><span>الساعات المنجزة</span><span><strong id="dn">0</strong> من 163 ساعة</span></div><div class="bar"><i id="bar"></i></div><div class="row" style="margin-top:10px"><span>المعدل التراكمي</span><span><strong id="gp">—</strong> من 5 <small style="color:var(--mut)">(محسوب من <span id="gh">0</span> ساعة)</small></span></div></div>
+<div class="prog"><div class="row"><span>الساعات المنجزة</span><span><strong id="dn">0</strong> من <span id="tt">163</span> ساعة</span></div><div class="bar"><i id="bar"></i></div><div class="row" style="margin-top:10px"><span>المعدل التراكمي</span><span><strong id="gp">—</strong> من 5 <small style="color:var(--mut)">(محسوب من <span id="gh">0</span> ساعة)</small></span></div></div>
 <div class="tools">
 <span class="k"><s style="background:#0f5c33"></s>السنة الأولى المشتركة</span>
 <span class="k"><s style="background:#1b8a4e"></s>إجباري التخصص</span>
@@ -93,9 +93,9 @@ var S="اختر|من متطلبات الجامعة|2||s";
 var L=[
 ["c",["101 ريض|حساب التفاضل|3","100 عرب|مهارات الكتابة|2","100 انجل|اللغة الإنجليزية|6","101 تقن|مهارات الحاسب الآلي والذكاء الاصطناعي|3","101 ريد|ريادة الأعمال|1"]],
 ["c",["101 احص|مدخل الى الاحتمالات والإحصاء|3","110 انجل|لغة إنجليزية تخصصية|6|100 انجل","101 نهج|مهارات جامعية|3","101 فجب|اللياقة والثقافة الصحية|1","101 كيم|كيمياء عامة (1)|4"]],
-["m",["107 سلم|أخلاقيات المهنة|2","104 هعم|أساسيات الرسم الهندسي|3","103 فزي|فيزياء عامة (1)|4","109 نجم|اللغة والتخاطب|2","106 ريض|حساب التكامل|3|101 ريض","107 ريض|المتجهات والمصفوفات|3|101 ريض"]],
-["m",["106 هعم|مقدمة في التصميم الهندسي|3|104 هعم","203 هعم|الهندسة والبيئة|2|101 كيم - 101 ريض","201 هعم|الاستاتيكا|3|106، 107 ريض","203 ريض|حساب التفاضل والتكامل|3|106، 107 ريض","110 نجم|الكتابة التقنية|2|109 نجم","104 فزي|فيزياء عامة (2)|4|103 فزي"]],
-["m",["202 هعم|الديناميكا|3|201 هعم - 103 فزي","204 ريض|المعادلات التفاضلية|3|203 ريض","320 همد|ميكانيكا الموائع|2|مرافق 202 هعم","281 جيو|الجيولوجيا للمهندسين|2","305 همد|معمل ميكانيكا المواد|1|مرافق 302 همد","302 همد|ميكانيكا المواد|3|201 هعم",S]],
+["m",["107 سلم|أخلاقيات المهنة|2","104 هعم|أساسيات الرسم الهندسي|3","103 فيز|فيزياء عامة (1)|4","109 نجم|اللغة والتخاطب|2","106 ريض|حساب التكامل|3|101 ريض","107 ريض|المتجهات والمصفوفات|3|101 ريض"]],
+["m",["106 هعم|مقدمة في التصميم الهندسي|3|104 هعم","203 هعم|الهندسة والبيئة|2|101 كيم - 101 ريض","201 هعم|الاستاتيكا|3|106، 107 ريض","203 ريض|حساب التفاضل والتكامل|3|106، 107 ريض","110 نجم|الكتابة التقنية|2|109 نجم","104 فيز|فيزياء عامة (2)|4|103 فيز"]],
+["m",["202 هعم|الديناميكا|3|201 هعم - 103 فيز","204 ريض|المعادلات التفاضلية|3|203 ريض","320 همد|ميكانيكا الموائع|2|مرافق 202 هعم","281 جيو|الجيولوجيا للمهندسين|2","305 همد|معمل ميكانيكا المواد|1|مرافق 302 همد","302 همد|ميكانيكا المواد|3|201 هعم",S]],
 ["m",["325 همد|معمل الهيدروليكا|1|مرافق 324 همد","212 همس|القياسات المكانية|3|107 ريض","306 همد|خواص واختبار المواد الإنشائية|3|302، 305 همد","380 همد|معمل ميكانيكا التربة|1|مرافق 382 همد","324 همد|هيدروليكا|2|202 هعم - 320 همد","360 همد|تحليل إنشائي (1)|4|302 همد","382 همد|هندسة جيوتكنيكية (1)|2|281 جيو - 302 همد"]],
 ["m",["424 همد|هيدرولوجيا|2|324 همد","430 همد|أنظمة النقل|2|101 احص","447 همد|أنظمة الإمداد بالمياه والصرف|2|مرافق 424 همد","209 هعم|برمجة الحاسوب|3","370 همد|تصميم خرسانة مسلحة (1)|4|360، 306 همد","481 همد|هندسة جيوتكنيكية (2)|2|382 همد",S]],
 ["m",["470 همد|تصميم الخرسانة المسلحة (2)|3|370 همد","448 همد|معالجة المياه ومياه الصرف|2|203 هعم - 324 همد","431 همد|هندسة الطرق|3|212 همس - 382، 430 همد","254 ريض|الطرائق العددية|3|107 ريض","432 همد|معمل الطرق|1|380 همد - مرافق 431 همد","443 همد|معمل المياه ومياه الصرف|1|مرافق 448 همد","اختر|من اختياري التخصص|3||s"]],
@@ -119,17 +119,18 @@ function mk(id,str,type,par){
   b.innerHTML='<span class="top"><b>'+a[0]+'</b><i>'+a[2]+' س</i></span><span class="nm">'+a[1]+'</span>'+(a[3]?'<span class="pre">↤ '+a[3]+'</span>':'')+'<span class="gr"></span>';
   btns[id]=b;
   b.onclick=function(){
-    if(meta[id].t=="u"||meta[id].t=="e"){toast("اختر المادة من بطاقة «اختر» في المستويات");return}
+    if(false){toast("اختر المادة من بطاقة «اختر» في المستويات");return}
     if(/^s/.test(meta[id].t)){if(done[id]&&pick[id])openPk(id);else openCourses(id);return}
     if(!done[id]){var m=missing(id);if(m.length){toast("لازم تخلّص أول: "+m.join("، "));return}}
     openPk(id);
   };
   par.appendChild(b);
 }
+function PT(){var s=21;for(var i in meta){var t=meta[i].t;if(t=="c"||t=="m")s+=meta[i].h}return s}
 function total(){
   var core=0,u=0,e=0;
-  for(var id in done){var m=meta[id];if(m&&(m.t=="c"||m.t=="m"||m.t=="su"||m.t=="se"))core+=m.h}
-  return core;
+  for(var id in done){var m=meta[id];if(!m)continue;if(m.t=="c"||m.t=="m")core+=m.h;else if(m.t=="u")u+=m.h;else if(m.t=="e")e+=m.h}
+  return core+Math.min(u,6)+Math.min(e,15);
 }
 function need(id){
   var p=meta[id].pre,r=[];if(!p)return r;
@@ -190,14 +191,14 @@ function toast(x){var el=document.getElementById("ts");el.textContent=x;el.class
 function upd(){
   var t=total();
   document.getElementById("dn").textContent=t;
-  document.getElementById("bar").style.width=Math.min(100,t/163*100)+"%";
+  document.getElementById("bar").style.width=Math.min(100,t/PT()*100)+"%";document.getElementById("tt").textContent=PT();
   var sp=0,sh=0;
   for(var k in done){var G=GR[done[k]];if(G&&meta[k]){sp+=G.p*meta[k].h;sh+=meta[k].h}}
   document.getElementById("gp").textContent=sh?(sp/sh).toFixed(2):"—";
   document.getElementById("gh").textContent=sh;
   var ch={};for(var s in pick)if(done[s])ch[pick[s]]=done[s];
   for(var id in btns){
-    var b=btns[id],lt=meta[id].t,ref=lt=="u"||lt=="e",dv=ref?ch[id]:done[id],d=!!dv,m=(d||ref)?[]:missing(id),g=GR[dv];
+    var b=btns[id],lt=meta[id].t,ref=false,dv=ref?ch[id]:done[id],d=!!dv,m=(d||ref)?[]:missing(id),g=GR[dv];
     b.setAttribute("aria-pressed",d?"true":"false");
     b.classList.toggle("hg",!!g);b.querySelector(".gr").textContent=g?g.l:"";
     if(lt=="su"||lt=="se"){var sc=(d&&pick[id])?pick[id]:null;b.querySelector(".top b").textContent=sc?label[sc]:label[id];b.querySelector(".nm").textContent=sc?meta[sc].n:meta[id].n}
@@ -206,6 +207,9 @@ function upd(){
     b.title=m.length?"يتطلب: "+m.join("، "):"";
   }
 }
+L.forEach(function(lv,i){lv[1].forEach(function(s,j){if(s.split("|")[4]=="s"){var sid="l"+i+"-"+j;if(done[sid]&&pick[sid]&&!done[pick[sid]])done[pick[sid]]=done[sid];delete done[sid];delete pick[sid]}})});
+L=L.map(function(lv){return [lv[0],lv[1].filter(function(s){return s.split("|")[4]!="s"})]});
+L[6][1].push("220 هعم|أساسيات الذكاء الاصطناعي في الهندسة|2");
 var plan=document.getElementById("plan"),names=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر"],yn=["الأولى (المشتركة)","الثانية","الثالثة","الرابعة","الخامسة"],cum=0;
 L.forEach(function(lv,i){
   if(i%2==0){var y=document.createElement("div");y.className="yr";y.textContent="السنة "+yn[i/2];plan.appendChild(y)}
@@ -239,10 +243,12 @@ rs.onclick=function(){
   rs.classList.add("warn");rs.textContent="اضغط مرة ثانية للتأكيد";
   tm=setTimeout(function(){rs.classList.remove("warn");rs.textContent="مسح التقدم"},4000);
 };
-for(var k in done){if(/^[ue]\d+$/.test(k)){var f=null;slots[k[0]].forEach(function(x){if(!f&&!(done[x]&&pick[x]))f=x});if(f){done[f]=done[k];pick[f]=k}delete done[k]}}
+
 var ps=document.querySelectorAll(".opt p");
 ps[0].textContent="اضغط على بطاقة «اختر» في المستويات لتحدّد مادتك ودرجتها. المواد اللي اخترتها تظهر أخضر (6 ساعات).";
 ps[1].textContent="اضغط على بطاقة «اختر» في المستويات لتحدّد مادتك ودرجتها. المواد اللي اخترتها تظهر أخضر (15 ساعة).";
+ps[0].textContent="اختر مقررات مجموعها 6 ساعات. اضغط على المادة اللي أخذتها وحدد درجتك.";
+ps[1].textContent="اختر مقررات مجموعها 15 ساعة. اضغط على المادة اللي أخذتها وحدد درجتك.";
 settle();save();upd();
 </script>
 </body>
