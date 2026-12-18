@@ -56,6 +56,9 @@ h1{font-size:1.9rem;margin:0 0 2px;color:var(--ink)}
 #pk .wide{width:100%;margin-top:6px}
 #pk .un{color:#b3261e;border-color:#b3261e}
 .t-su{--t:#f2b01e}.t-se{--t:#9ad23f}
+.dz{outline:2px dashed var(--g);outline-offset:3px;border-radius:12px}
+.c{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.c[draggable="true"]{cursor:grab}
 #pk .cl{display:grid;gap:6px;max-height:55vh;overflow:auto;margin-bottom:6px}
 #pk .cl button{text-align:start}
 .gs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
@@ -111,7 +114,9 @@ var KEY="civil-plan-v2",done={},meta={},codes={},label={},btns={};
 try{var r=localStorage.getItem(KEY);if(r)done=JSON.parse(r)||{};else{var o=localStorage.getItem("civil-plan-v1");if(o){var od=JSON.parse(o)||{},mv={"l0-3":"l1-4","l1-2":"l0-3","l1-3":"l1-2","l1-4":"l1-3","l1-5":"l0-4"};for(var k in od){done[mv[k]||k]=1}}}}catch(e){done={}}
 var pick={},slots={u:[],e:[]},UL=[],EL=[];
 try{var pr=localStorage.getItem("civil-plan-v2-pick");if(pr)pick=JSON.parse(pr)||{}}catch(e){pick={}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem("civil-plan-v2-pick",JSON.stringify(pick))}catch(e){}}
+var place={};
+try{var pl=localStorage.getItem("civil-plan-v2-place");if(pl)place=JSON.parse(pl)||{}}catch(e){place={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done));localStorage.setItem("civil-plan-v2-pick",JSON.stringify(pick));localStorage.setItem("civil-plan-v2-place",JSON.stringify(place))}catch(e){}}
 function mk(id,str,type,par){
   var a=str.split("|"),t=a[4]=="s"?(a[1].indexOf("الجامعة")>0?"su":"se"):(a[4]||type);
   meta[id]={h:+a[2],t:t,pre:a[3]||"",n:a[1]};label[id]=a[0];if(t=="c"||t=="m")codes[a[0]]=id;if(t=="su")slots.u.push(id);if(t=="se")slots.e.push(id);
@@ -119,6 +124,7 @@ function mk(id,str,type,par){
   b.innerHTML='<span class="top"><b>'+a[0]+'</b><i>'+a[2]+' س</i></span><span class="nm">'+a[1]+'</span>'+(a[3]?'<span class="pre">↤ '+a[3]+'</span>':'')+'<span class="gr"></span>';
   btns[id]=b;
   b.onclick=function(){
+    if(Date.now()<SUP)return;
     if(false){toast("اختر المادة من بطاقة «اختر» في المستويات");return}
     if(/^s/.test(meta[id].t)){if(done[id]&&pick[id])openPk(id);else openCourses(id);return}
     if(!done[id]){var m=missing(id);if(m.length){toast("لازم تخلّص أول: "+m.join("، "));return}}
@@ -160,6 +166,7 @@ function openPk(id){
   var sr=pick[id]||id,cur=done[id],s='<h3>'+label[sr]+' · '+meta[sr].n+'</h3><p>اختر درجتك في هذي المادة</p><div class="gs">';
   for(var k in GR)s+='<button type="button" data-g="'+k+'"'+(cur===k?' class="on"':'')+'>'+GR[k].l+'<small>'+GR[k].p.toFixed(2)+'</small></button>';
   s+='</div><button type="button" class="wide" data-g="1">أنجزتها بدون درجة</button>';
+  if(meta[id].t=="u"||meta[id].t=="e")s+='<button type="button" class="wide" data-g="p">نقل إلى مستوى</button>';
   if(/^s/.test(meta[id].t))s+='<button type="button" class="wide" data-g="m">تغيير المادة</button>';
   if(cur)s+='<button type="button" class="wide un" data-g="x">إلغاء الإنجاز</button>';
   s+='<button type="button" class="wide" data-g="c">إغلاق</button>';
@@ -178,6 +185,8 @@ pk.onclick=function(e){
   if(!g)return;
   var id=pk.dataset.id,v=g.dataset.g,c=g.dataset.c;
   if(c){pick[id]=c;openPk(id);return}
+  if(g.dataset.l!==undefined){var lvv=g.dataset.l;if(lvv=="r")delete place[id];else place[id]=+lvv;pk.close();save();renderPlaces();upd();return}
+  if(v=="p"){openLv(id);return}
   if(v=="m"){openCourses(id);return}
   if(v=="x"){delete done[id];delete pick[id];settle()}else if(v=="1")done[id]=1;else if(v!="c")done[id]=v;
   pk.close();save();upd();
@@ -186,6 +195,99 @@ pk.onclose=function(){
   var id=pk.dataset.id;
   if(id&&meta[id]&&/^s/.test(meta[id].t)&&!done[id]&&pick[id]){delete pick[id];save();upd()}
 };
+function openLv(id){
+  var s='<h3>'+label[id]+' · '+meta[id].n+'</h3><p>اختر المستوى اللي تبي تحط فيه المادة</p><div class="gs">';
+  for(var i=0;i<10;i++)s+='<button type="button" data-l="'+i+'"'+(place[id]===i?' class="on"':'')+'>'+(i+1)+'</button>';
+  s+='</div>';
+  if(place[id]!=null)s+='<button type="button" class="wide un" data-l="r">إرجاع للقائمة</button>';
+  s+='<button type="button" class="wide" data-g="c">إغلاق</button>';
+  pk.innerHTML=s;pk.dataset.id=id;if(!pk.open)pk.showModal();
+}
+function refreshLv(){
+  var rows=document.querySelectorAll(".lv"),c=0;
+  rows.forEach(function(r,i){
+    var h=0;L[i][1].forEach(function(s){h+=+s.split("|")[2]});
+    for(var id in place)if(place[id]===i&&meta[id])h+=meta[id].h;
+    c+=h;var sp=r.querySelectorAll(".lb span");
+    sp[0].textContent="فصلية "+h;sp[1].textContent="تراكمية "+c;
+  });
+}
+function renderPlaces(){
+  var gs=document.querySelectorAll(".lv .grid");
+  UL.concat(EL).forEach(function(id){
+    var b=btns[id],p=place[id];
+    (p!=null&&gs[p]?gs[p]:document.getElementById(id[0]=="u"?"U":"E")).appendChild(b);
+  });
+  refreshLv();
+}
+var SUP=0,DRAG=false;
+document.addEventListener("touchmove",function(e){if(DRAG)e.preventDefault()},{passive:false});
+function pdrag(b,id){
+  var st=null,tm=null,on=false,gh=null,hov=null;
+  function zoneAt(x,y){var el=document.elementFromPoint(x,y);return el?(el.closest(".lv")||el.closest(".opt")):null}
+  function move(e){
+    gh.style.left=(e.clientX-b.offsetWidth/2)+"px";gh.style.top=(e.clientY-30)+"px";
+    var z=zoneAt(e.clientX,e.clientY);
+    if(hov&&hov!==z)hov.classList.remove("dz");
+    if(z)z.classList.add("dz");
+    hov=z;
+  }
+  function start(e){
+    on=true;DRAG=true;
+    gh=b.cloneNode(true);
+    gh.style.cssText="position:fixed;z-index:50;pointer-events:none;width:"+b.offsetWidth+"px;opacity:.9;box-shadow:0 8px 24px rgba(0,0,0,.3);transform:scale(1.04)";
+    document.body.appendChild(gh);
+    try{b.setPointerCapture(e.pointerId)}catch(x){}
+    move(e);
+  }
+  function end(e,ok){
+    clearTimeout(tm);
+    if(on){
+      on=false;DRAG=false;gh.remove();gh=null;
+      if(hov)hov.classList.remove("dz");
+      var z=ok?zoneAt(e.clientX,e.clientY):null;hov=null;
+      if(z){
+        if(z.classList.contains("lv"))place[id]=Array.prototype.indexOf.call(document.querySelectorAll(".lv"),z);
+        else delete place[id];
+        save();renderPlaces();upd();
+      }
+      SUP=Date.now()+400;
+    }
+    st=null;
+  }
+  b.addEventListener("pointerdown",function(e){
+    if(e.button>0)return;
+    st={x:e.clientX,y:e.clientY};
+    if(e.pointerType!="mouse")tm=setTimeout(function(){if(st)start(e)},350);
+  });
+  b.addEventListener("pointermove",function(e){
+    if(!st)return;
+    if(on){move(e);return}
+    var d=Math.hypot(e.clientX-st.x,e.clientY-st.y);
+    if(e.pointerType=="mouse"){if(d>6)start(e)}else if(d>10){clearTimeout(tm);st=null}
+  });
+  b.addEventListener("pointerup",function(e){end(e,true)});
+  b.addEventListener("pointercancel",function(e){end(e,false)});
+  b.addEventListener("contextmenu",function(e){e.preventDefault()});
+}
+var dragId=null;
+function initDnD(){
+  UL.concat(EL).forEach(function(id){
+    var b=btns[id];b.draggable=false;pdrag(b,id);
+    b.addEventListener("dragstart",function(e){dragId=id;try{e.dataTransfer.setData("text/plain",id);e.dataTransfer.effectAllowed="move"}catch(x){}});
+    b.addEventListener("dragend",function(){dragId=null;document.querySelectorAll(".dz").forEach(function(z){z.classList.remove("dz")})});
+  });
+  function zone(el,fn){
+    el.addEventListener("dragover",function(e){if(dragId){e.preventDefault();el.classList.add("dz")}});
+    el.addEventListener("dragleave",function(e){if(!el.contains(e.relatedTarget))el.classList.remove("dz")});
+    el.addEventListener("drop",function(e){e.preventDefault();el.classList.remove("dz");if(dragId){fn(dragId);dragId=null;save();renderPlaces();upd()}});
+  }
+  document.querySelectorAll(".lv").forEach(function(r,i){zone(r,function(id){place[id]=i})});
+  document.querySelectorAll(".opt").forEach(function(o){zone(o,function(id){delete place[id]})});
+  var hn=document.createElement("p");hn.className="sub";
+  hn.textContent="اسحب مواد متطلبات الجامعة واختياري التخصص من تحت وحطها في المستوى اللي تبيه. ومن الجوال اضغط على المادة واختر «نقل إلى مستوى».";
+  document.querySelector(".tools").after(hn);
+}
 var tt;
 function toast(x){var el=document.getElementById("ts");el.textContent=x;el.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){el.classList.remove("on")},2600)}
 function upd(){
@@ -249,6 +351,7 @@ ps[0].textContent="اضغط على بطاقة «اختر» في المستويا
 ps[1].textContent="اضغط على بطاقة «اختر» في المستويات لتحدّد مادتك ودرجتها. المواد اللي اخترتها تظهر أخضر (15 ساعة).";
 ps[0].textContent="اختر مقررات مجموعها 6 ساعات. اضغط على المادة اللي أخذتها وحدد درجتك.";
 ps[1].textContent="اختر مقررات مجموعها 15 ساعة. اضغط على المادة اللي أخذتها وحدد درجتك.";
+initDnD();renderPlaces();
 settle();save();upd();
 </script>
 </body>
